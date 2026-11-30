@@ -2,7 +2,7 @@
 
 Det här är en beskrivning på en lab jag utförde med syftet att lära mig microsoft server och active directory.
 Detta gjordes med hjälp av VMware där två stycken virtual machines kördes. Första VM användes som 
-domain controller (DC01) och körde windows server 2025 medan den andra var en klient (CLIENT01) som körde windows 11. 
+domain controller (DC01) och körde windows server 2025 medan den andra var en klient (CLIENT01) som körde windows 11.
 
 1. OU (Organizational Units)
 
@@ -38,3 +38,10 @@ NTFS hanterar hur filer, mappar och lagringsutrymmen hanteras, skyddas och delas
 I denna homelabb har 3 mappar skapats i DCO1 (Common, Sales och HR). Alla har har tillgång till Common mappen medan Sales och HR till respektive grupp GG_sales och GG_HR. Bilderna visar HR gruppens tillgång till
 HR mappen och deras behörighet vilket är modify. För att ge mappen en hårdisksbostav vilket blev H: i detta fall
 har en GPO skapats av typen drive mapping. Denna setup ger alla HR gruppmedlemmar tillgång till \\DC01\HR mappen över nätverket via deras H: drive.
+
+
+4. Skript
+Skript har också använts in powershell för att visa att GUI inte måste användas för att tillexempel lägga till användare 
+och avaktivera konton i active directory. En fördel med skripts är att de tillåter bulk operationer där man kan tillexemepel lägga till flera användare åt gången med hjälp av en fil med användar info. För enskilda operationer kan GUI vara snabbare för att exekvera operationer.
+
+[aterstall_losenord.ps1](/shell_skript/skapa_användare.ps1)

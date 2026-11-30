@@ -1,0 +1,1 @@
+Add-ADGroupMember -Identity GG_HR -Members lisa.ek
