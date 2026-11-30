@@ -8,7 +8,7 @@ Det här är en beskrivning på en lab jag utförde med syftet att lära mig Mic
 ![OU struktur som diagram](/images/OU/OU_structure_diagram.png)
 ![OU struktur i Active Directory](/images/OU/OU_structure.png)
 
-OU company är indelad i 3 OU som ska representera olika avdelningar (HR, IT och Sales). Här har olika användare skapats där ett av användarkontona är inaktiverat vilket skulle göras ifall någon lämnar företaget. Grupper har också skapats i en OU som heter "Groups" där de olika användarna finns som medlemmar. En klient har också registrerats (CLIENT01) till domänen och sitter i en OU som heter workstation.
+OU company är indelad i 3 OU som ska representera olika avdelningar (HR, IT och Sales). Här har olika användare skapats där ett av användarkontona är inaktiverat vilket skulle göras ifall någon lämnar företaget. Grupper har också skapats i en OU som heter "Groups" där de olika användarna finns som medlemmar. En klient har också registrerats (CLIENT01) till domänen och sitter i en OU som heter workstations.
 
 
 # Group policy objects (GPO)
@@ -31,7 +31,7 @@ NTFS hanterar hur filer, mappar och lagringsutrymmen hanteras, skyddas och delas
 
 # Skript
 
-Skript har också använts i PowerShell för att visa att GUI inte måste användas för att till exempel lägga till användare och avaktivera konton i Active Directory. En fördel med skript är att de tillåter bulkoperationer där man kan till exempel lägga till flera användare åt gången med hjälp av en fil med användarinfo. För enskilda operationer kan GUI vara snabbare för att exekvera operationer.
+Skript har också använts i PowerShell för att visa att GUI inte måste användas för att till exempel lägga till användare och avaktivera konton i Active Directory. En fördel med skript är att de tillåter bulkoperationer där man kan till exempel lägga till flera användare åt gången med hjälp av en fil med användarinfo. För enskilda operationer kan dock GUI vara snabbare för att exekvera operationer.
 
 - [create_user.ps1](/shell_scripts/create_user.ps1)
 - [add_user_to_group.ps1](/shell_scripts/add_user_to_group.ps1)
