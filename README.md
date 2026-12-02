@@ -1,6 +1,6 @@
 # Active-Directory-Homelab
 
-Det här är en beskrivning på en lab jag utförde med syftet att lära mig Microsoft Server och Active Directory. Detta gjordes med hjälp av VMware där två stycken virtual machines kördes. Första VM användes som domain controller (DC01) och körde Windows Server 2025 medan den andra var en klient (CLIENT01) som körde Windows 11. Under denna lab lärde jag mig koncept som GPO (Group policy objects), NTFS (New Technology File System), DHCP (Dynamic Host Configuration Protocol). Vanliga IT support ärenden som återställning av lösenord, felsökning och tilldelning av resurser.
+Det här är en beskrivning på en lab jag utförde med syftet att lära mig Microsoft Server och Active Directory. Detta gjordes med hjälp av VMware där två stycken virtual machines kördes. Första VM användes som domain controller (DC01) och körde Windows Server 2025 medan den andra var en klient (CLIENT01) som körde Windows 11. Under denna lab lärde jag mig koncept som GPO (Group policy objects), NTFS (New Technology File System), DHCP (Dynamic Host Configuration Protocol). Vanliga IT support ärenden som återställning av lösenord, felsökning och tilldelning av resurser har också utförts.
 
 ![VM struktur som diagram](/images/VMware/VMware_structure_diagram.png)
 
@@ -35,7 +35,7 @@ NTFS hanterar hur filer, mappar och lagringsutrymmen hanteras, skyddas och delas
 
 ![DHCP struktur som diagram](/images/DHCP/DHCP_structure_diagram.png)
 
-DHCP används för att automatiskt dela ut ip adresser till enheter som ansluts till nätverket. I detta fall är 192.168.134.100 - 192.168.134.200 intervallet av tillgängliga adresser. Detta är mycket effektivare än att manuellt ändra varje dators ip adress så att den pekar mot domain controllern. Adressen 192.168.134.101 har reserverats till CLIENT01 för att visa att ip adresser kan reserveras till specifika enheter. Ingen annan enhet kan få den adressen.
+DHCP används för att automatiskt dela ut ip adresser till enheter som ansluts till nätverket. I denna homelab är 192.168.134.100 - 192.168.134.200 intervallet av tillgängliga adresser som har konfigurerats för tilldelning. Detta är mycket effektivare än att manuellt ändra varje dators ip adress så att den pekar mot domain controllern. Adressen 192.168.134.101 har reserverats till CLIENT01 för att visa att ip adresser kan reserveras till specifika enheter. Ingen annan enhet kan få den adressen.
 
 När en användare kör ipconfig /all i konsolen ser man att DHCP är tillgängligt.
 
@@ -56,6 +56,6 @@ Skript har också använts i PowerShell för att visa att GUI inte måste använ
 
 Syftet med dessa rapporter är att visa att konfigurationen faktiskt fanns i denna Active Directory labb. Dessa rapporter har genererats med hjälp av PowerShell skript.
 
-- [GPO-rapport](/reports/GPO_report.html) – alla grupprinciper och deras inställningar (ladda ner och öppna i webbläsaren)
-- [OU-struktur](/reports/OU_structure.csv) – OU struktur som har exporterats med PowerShell
+- [GPO rapport](/reports/GPO_report.html) – alla grupprinciper och deras inställningar (ladda ner och öppna i webbläsaren)
+- [OU struktur](/reports/OU_structure.csv) – OU struktur som har exporterats med PowerShell
 - [användare](/reports/users.csv) – Lista av användare som har exporterats med PowerShell
