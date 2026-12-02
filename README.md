@@ -1,6 +1,8 @@
 # Active-Directory-Homelab
 
-Det här är en beskrivning på en lab jag utförde med syftet att lära mig Microsoft Server och Active Directory. Detta gjordes med hjälp av VMware där två stycken virtual machines kördes. Första VM användes som domain controller (DC01) och körde Windows Server 2025 medan den andra var en klient (CLIENT01) som körde Windows 11.
+Det här är en beskrivning på en lab jag utförde med syftet att lära mig Microsoft Server och Active Directory. Detta gjordes med hjälp av VMware där två stycken virtual machines kördes. Första VM användes som domain controller (DC01) och körde Windows Server 2025 medan den andra var en klient (CLIENT01) som körde Windows 11. Under denna lab lärde jag mig koncept som GPO (Group policy objects), NTFS (New Technology File System), DHCP (Dynamic Host Configuration Protocol). Vanliga IT support ärenden som återställning av lösenord, felsökning och tilldelning av resurser.
+
+![VM struktur som diagram](/images/VMware/VMware_structure_diagram.png)
 
 
 ## OU (Organizational Units)
@@ -29,6 +31,17 @@ GPO:n har också skapats med syfte att dela ut regler och tillgångar till resur
 NTFS hanterar hur filer, mappar och lagringsutrymmen hanteras, skyddas och delas ut till rätt användare. I denna homelabb har 3 mappar skapats i DC01 (Common, Sales och HR). Alla har tillgång till Common mappen medan Sales och HR till respektive grupp GG_sales och GG_HR. Bilderna visar HR gruppens tillgång till HR mappen och deras behörighet vilket är modify. För att ge mappen en hårddiskbokstav vilket blev H: i detta fall har en GPO skapats av typen drive mapping. Denna setup ger alla HR gruppmedlemmar tillgång till \\DC01\HR mappen över nätverket via deras H: drive.
 
 
+## DHCP (Dynamic Host Configuration Protocol)
+
+![DHCP struktur som diagram](/images/DHCP/DHCP_structure_diagram.png)
+
+DHCP används för att automatiskt dela ut ip adresser till enheter som ansluts till nätverket. I detta fall är 192.168.134.100 - 192.168.134.200 intervallet av tillgängliga adresser. Detta är mycket effektivare än att manuellt ändra varje dators ip adress så att den pekar mot domain controllern. Adressen 192.168.134.101 har reserverats till CLIENT01 för att visa att ip adresser kan reserveras till specifika enheter. Ingen annan enhet kan få den adressen.
+
+När en användare kör ipconfig /all i konsolen ser man att DHCP är tillgängligt.
+
+![DHCP ipconfig all](/images/DHCP/DHCP_ipconfig_all.png)
+
+
 ## Skript
 
 Skript har också använts i PowerShell för att visa att GUI inte måste användas för att till exempel lägga till användare och avaktivera konton i Active Directory. En fördel med skript är att de tillåter bulkoperationer där man kan till exempel lägga till flera användare åt gången med hjälp av en fil med användarinfo. För enskilda operationer kan dock GUI vara snabbare för att exekvera operationer.
@@ -41,9 +54,8 @@ Skript har också använts i PowerShell för att visa att GUI inte måste använ
 
 ## Rapporter
 
-Syftet med dessa raporter är att visa att konfigurationen faktiskt fanns i denna active directory labb.
-Dessa raporter har genererats med hjälp av powershell skript.
+Syftet med dessa rapporter är att visa att konfigurationen faktiskt fanns i denna Active Directory labb. Dessa rapporter har genererats med hjälp av PowerShell skript.
 
 - [GPO-rapport](/reports/GPO_report.html) – alla grupprinciper och deras inställningar (ladda ner och öppna i webbläsaren)
-- [OU-struktur](/reports/OU_structure.csv) – OU sturktur som har exporterad med PowerShell
-- [användare](/reports/users.csv) – Lista av användare som har exporterad med PowerShell
+- [OU-struktur](/reports/OU_structure.csv) – OU struktur som har exporterats med PowerShell
+- [användare](/reports/users.csv) – Lista av användare som har exporterats med PowerShell
